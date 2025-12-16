@@ -17,9 +17,9 @@ gemini_api_key = os.getenv("GEMINI_API_KEY")
 
 
 @tool
-def add_task():
+def add_task(task):
     """Add ad new task to the user's task list. Use this when the user wants to add or create a task"""
-    print("adding a task")
+    print(task)
     print("Task added")
 
 
@@ -32,7 +32,7 @@ llm = ChatGoogleGenerativeAI(
 )
 
 system_prompt = "You're a helpfull assistant. You will help the user add tasks"
-user_input = "Add task to buy some milk from the local shop"
+user_input = "Add task to get a new tire"
 
 prompt = ChatPromptTemplate([
     ("system", system_prompt),
@@ -41,7 +41,7 @@ prompt = ChatPromptTemplate([
 
 # chain = prompt | llm | StrOutputParser()
 agent = create_openai_tools_agent(llm, tools, prompt)
-Agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
+Agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=False)
 
 response = Agent_executor.invoke({"input": user_input})
 
