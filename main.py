@@ -36,17 +36,23 @@ llm = ChatGoogleGenerativeAI(
 )
 
 system_prompt = "You're a helpfull assistant. You will help the user add tasks"
-user_input = "Add task to get a new computer."
+
 
 prompt = ChatPromptTemplate([
     ("system", system_prompt),
-    ("user", user_input),
-    MessagesPlaceholder("agent_scratchpad")])
+    MessagesPlaceholder("history"),
+    ("user", "{input}"),
+    MessagesPlaceholder("agent_scratchpad"),
+])
 
 # chain = prompt | llm | StrOutputParser()
 agent = create_openai_tools_agent(llm, tools, prompt)
 Agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=False)
 
-response = Agent_executor.invoke({"input": user_input})
-
-print(response['output'])
+history = []
+while True:
+    user_input = input("You: ")
+    response = Agent_executor.invoke({"input": user_input, "history": history})
+    print(response['output'])
+    history.append(HumanMessage(content=user_input))
+    history.append(AIMessage(content=response['output']))
