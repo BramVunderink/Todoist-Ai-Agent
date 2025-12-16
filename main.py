@@ -32,7 +32,7 @@ llm = ChatGoogleGenerativeAI(
 )
 
 system_prompt = "You're a helpfull assistant. You will help the user add tasks"
-user_input = "add a new task to buy milk"
+user_input = "Add task to buy some milk from the local shop"
 
 prompt = ChatPromptTemplate([
     ("system", system_prompt),
@@ -45,4 +45,4 @@ Agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
 
 response = Agent_executor.invoke({"input": user_input})
 
-print(response)
+print(response['output'])
